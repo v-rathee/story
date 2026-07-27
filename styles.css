@@ -170,7 +170,7 @@ section {
 }
 .hero__media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .hero__media img {
-  width: 100%; height: 100%; object-fit: cover;
+  width: 100%; height: 100%; object-fit: cover; object-position: center 28%;
   transform: scale(1.15);
   animation: heroZoom 18s var(--ease) forwards;
   filter: brightness(0.55) saturate(1.05);
@@ -224,25 +224,31 @@ section {
 
 /* ---------- Chapter media layouts ---------- */
 .media { margin-top: clamp(3rem, 8vh, 6rem); display: flex; flex-direction: column; gap: clamp(2.5rem, 7vh, 6rem); }
-.frame { position: relative; overflow: hidden; will-change: transform; }
-.frame img { width: 100%; object-fit: cover; transition: transform 2s var(--ease); cursor: zoom-in; }
-.frame:hover img { transform: scale(1.05); }
+.frame { position: relative; will-change: transform; }
+/* Show the whole photo — never crop faces. Natural ratio, height capped so
+   tall portraits stay tidy. */
+.frame img {
+  width: 100%; height: auto; display: block;
+  max-height: 86vh; object-fit: contain;
+  transition: transform 2s var(--ease); cursor: zoom-in;
+}
+.frame:hover img { transform: scale(1.02); }
 
-.frame--full { width: 100%; aspect-ratio: 16 / 10; }
-.frame--left  { width: min(70%, 720px); align-self: flex-start; aspect-ratio: 4 / 5; }
-.frame--right { width: min(70%, 720px); align-self: flex-end; aspect-ratio: 4 / 5; }
+.frame--full { width: 100%; max-width: 1000px; align-self: center; }
+.frame--left  { width: min(70%, 620px); align-self: flex-start; }
+.frame--right { width: min(70%, 620px); align-self: flex-end; }
 
-.frame--tilt-left, .frame--tilt-right { width: min(60%, 560px); aspect-ratio: 3 / 4; }
+.frame--tilt-left, .frame--tilt-right { width: min(60%, 520px); }
 .frame--tilt-left { align-self: flex-start; transform: rotate(-3deg); }
 .frame--tilt-right { align-self: flex-end; transform: rotate(3deg); }
 
 .frame--polaroid {
-  width: min(58%, 520px);
-  background: #f7f3ee; padding: 14px 14px 60px;
+  width: min(56%, 480px);
+  background: #f7f3ee; padding: 14px 14px 54px;
   box-shadow: 0 30px 60px rgba(0,0,0,0.5);
   transform: rotate(-2deg); align-self: center;
 }
-.frame--polaroid img { aspect-ratio: 1 / 1; }
+.frame--polaroid img { max-height: 70vh; }
 .frame--polaroid .frame__cap {
   position: absolute; bottom: 20px; left: 0; right: 0; text-align: center;
   font-family: var(--serif); font-style: italic; color: #2a2621; font-size: 1.05rem;
