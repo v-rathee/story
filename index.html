@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Simran ❤️</title>
+  <meta name="description" content="A story, nine years in the making." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cursor glow -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <!-- Loading screen -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <p class="loader__title" id="loaderTitle">Initializing Memories</p>
+      <ul class="loader__steps" id="loaderSteps"></ul>
+    </div>
+  </div>
+
+  <!-- Fixed controls -->
+  <div class="controls" aria-hidden="false">
+    <button class="ctrl" id="musicToggle" aria-label="Toggle music" title="Music">
+      <span class="ctrl__music-on">♪</span>
+      <span class="ctrl__music-off">♪̶</span>
+    </button>
+    <button class="ctrl" id="replayBtn" aria-label="Replay from top" title="Replay">↺</button>
+  </div>
+
+  <audio id="bgMusic" loop preload="none" src="assets/audio/romance.mp3"></audio>
+
+  <!-- Main content is generated into here by main.js -->
+  <main id="app"></main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
+    <img id="lightboxImg" alt="" />
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+
+  <!-- Libraries via CDN (no build step needed) -->
+  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="data/story.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
