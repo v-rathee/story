@@ -51,9 +51,9 @@ There's a music button at the bottom-right to turn it on/off.
 To use YOUR OWN song instead: replace assets/audio/romance.mp3 with your
 file (keep the same name), or update the src in index.html.
 
-Music credit (required by its free licence):
-"Reawakening" by Kevin MacLeod (incompetech.com), licensed under
-Creative Commons: By Attribution 4.0. https://creativecommons.org/licenses/by/4.0/
+Current song: "Perfect" by Ed Sheeran.
+Note: this is a copyrighted song. Fine for a private personal gift, but do
+not distribute publicly or monetise it.
 
 
 TESTING ON YOUR COMPUTER FIRST
